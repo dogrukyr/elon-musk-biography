@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elon Musk - Yaşam ve İnovasyonları</title>
+    <!-- Google Fonts: Ultra Modern Sans-Serif Yazı Tipleri Entegrasyonu -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Küresel Değişkenler ve Ultra-Modern Siyah-Beyaz Renk Şeması */
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0c0c0c;
+            --bg-grid: rgba(255, 255, 255, 0.02);
+            --card-bg: rgba(18, 18, 18, 0.7);
+            --text-primary: #ffffff;
+            --text-secondary: #a3a3a3;
+            --text-muted: #666666;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(255, 255, 255, 0.3);
+            --font-header: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --accent-glow: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: var(--font-body);
+            line-height: 1.7;
+            color: var(--text-secondary);
+            background-color: var(--bg-primary);
+            /* Noktalı Izgara Arka Planı (Dotted Technical Grid) */
+            background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 28px 28px;
+            letter-spacing: -0.2px;
+            overflow-x: hidden;
+        }
+
+        /* Hareketli Arka Plan Işıma Konteyneri (Moving Glow Auras) */
+        .bg-glow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.18;
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
+            top: -15%;
+            left: -15%;
+            animation: floatOrb1 32s infinite alternate ease-in-out;
+        }
+
+        .orb-2 {
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+            bottom: -25%;
+            right: -15%;
+            animation: floatOrb2 40s infinite alternate ease-in-out;
+        }
+
+        .orb-3 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+            top: 40%;
+            left: 35%;
+            animation: floatOrb3 26s infinite alternate ease-in-out;
+        }
+
+        /* Akıcı Küre Animasyonları */
+        @keyframes floatOrb1 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(160px, 90px) scale(1.15);
+            }
+            100% {
+                transform: translate(90px, 220px) scale(0.9);
+            }
+        }
+
+        @keyframes floatOrb2 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-120px, -180px) scale(0.9);
+            }
+            100% {
+                transform: translate(-220px, -70px) scale(1.1);
+            }
+        }
+
+        @keyframes floatOrb3 {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(-130px, 160px) scale(1.2);
+            }
+            100% {
+                transform: translate(110px, -90px) scale(0.85);
+            }
+        }
+
+        /* Minimalist Siyah-Beyaz Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #222;
+            border-radius: 3px;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444;
+        }
+
+        header {
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            color: var(--text-primary);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        nav h1 {
+            font-family: var(--font-header);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -1px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        nav h1:hover {
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            font-family: var(--font-header);
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            position: relative;
+            letter-spacing: -0.3px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #ffffff;
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Alanı - Giriş Yazısının Sağına Görsel Konumlandırma */
+        .hero {
+            background: linear-gradient(180deg, #020202 0%, #050505 100%);
+            color: var(--text-primary);
+            padding: 9rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.015), transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr; /* Yazı solda (1.2), fotoğraf sağda (0.8) */
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero-text h2 {
+            font-family: var(--font-header);
+            font-size: 4.8rem;
+            line-height: 1.05;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .hero-text p {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: flex-end; /* Sağ tarafa yanaşık durması için */
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 0px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+            /* Sanatsal Monokrom Filtresi */
+            filter: grayscale(100%) contrast(1.1) brightness(0.9);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02) translateY(-8px);
+            filter: grayscale(0%) contrast(1.1) brightness(0.95);
+            border-color: var(--border-hover);
+            box-shadow: 0 40px 80px rgba(255, 255, 255, 0.08);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin: 7rem 0;
+        }
+
+        h2 {
+            font-family: var(--font-header);
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -1px;
+        }
+
+        .about-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .handwritten-text {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #8e8e8e;
+            font-weight: 500;
+            transform: rotate(-2deg);
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: -0.2rem;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            user-select: none;
+        }
+
+        .handwritten-text:hover {
+            color: var(--text-primary);
+            transform: rotate(0deg) scale(1.05);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hakkında Bölümü - Modern İki Sütunlu Izgara */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+
+        .biography {
+            background: var(--card-bg);
+            padding: 3.5rem;
+            border-radius: 20px;
+            line-height: 1.85;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+        }
+
+        .biography p {
+            margin-bottom: 1.8rem;
+            text-align: justify;
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        .biography p:last-child {
+            margin-bottom: 0;
+        }
+
+        .biography strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .about-portrait-split {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            height: 480px;
+            max-width: 480px;
+            margin-left: auto;
+        }
+
+        .split-panel {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .split-panel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.15) brightness(0.75);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .split-label {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: var(--text-primary);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: var(--font-header);
+            font-weight: 500;
+            white-space: nowrap;
+            letter-spacing: -0.2px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.8;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        /* Hover Etkileşimi */
+        .about-portrait-split:hover .split-panel {
+            flex: 0.75;
+            opacity: 0.5;
+        }
+
+        .about-portrait-split .split-panel:hover {
+            flex: 2;
+            opacity: 1;
+            border-color: var(--border-hover);
+            box-shadow: 0 30px 60px rgba(255, 255, 255, 0.05);
+        }
+
+        .about-portrait-split .split-panel:hover img {
+            filter: grayscale(0%) contrast(1.05) brightness(0.95);
+            transform: scale(1.05);
+        }
+
+        .about-portrait-split .split-panel:hover .split-label {
+            opacity: 1;
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        /* Uygulamalar Bölümü - Profil Logolu Kart Sistemi */
+        .applications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--border-hover);
+            box-shadow: 0 30px 60px rgba(255, 255, 255, 0.05);
+        }
+
+        /* Şirket Görseli */
+        .app-image-container {
+            width: 100%;
+            height: 190px;
+            position: relative;
+            background: #0f0f0f;
+            overflow: visible;
+        }
+
+        .app-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1) brightness(0.45);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .app-card:hover .app-cover-img {
+            filter: grayscale(0%) contrast(1.1) brightness(0.7);
+            transform: scale(1.03);
+        }
+
+        /* Profil Logosu (Badge) */
+        .app-logo-badge {
+            position: absolute;
+            bottom: -32px;
+            left: 2rem;
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 2px solid #111;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            padding: 8px;
+        }
+
+        /* Koyu Logolar için Siyah Badge */
+        .app-logo-badge.dark-badge {
+            background-color: #000000;
+            border-color: #333;
+        }
+
+        .app-card:hover .app-logo-badge {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 255, 255, 0.1);
+            border-color: #ffffff;
+        }
+
+        .app-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .app-content {
+            padding: 3rem 2rem 2rem 2rem;
+            position: relative;
+            z-index: 2;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .app-content h3 {
+            font-family: var(--font-header);
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .app-content p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+            flex-grow: 1;
+        }
+
+        /* Minimalist Modern Siyah-Beyaz Düğme */
+        .app-link {
+            display: inline-block;
+            background: #ffffff;
+            color: #000000;
+            padding: 0.75rem 1.8rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-family: var(--font-header);
+            font-size: 0.9rem;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-weight: 600;
+            border: 1px solid #ffffff;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.02);
+            letter-spacing: -0.2px;
+        }
+
+        .app-link:hover {
+            background: #000000;
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: translateX(4px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Zaman Çizelgesi */
+        .timeline {
+            margin-top: 3rem;
+            position: relative;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2.5rem;
+            padding: 2.2rem;
+            padding-left: 2.8rem;
+            border-left: 1px solid var(--border-color);
+            position: relative;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.01) 0%, transparent 100%);
+            border-radius: 12px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .timeline-item:hover {
+            border-left-color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+            transform: translateX(8px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 2.5rem;
+            width: 9px;
+            height: 9px;
+            background: #ffffff;
+            border-radius: 50%;
+            transition: all 0.4s ease;
+        }
+
+        .timeline-item:hover::before {
+            width: 13px;
+            height: 13px;
+            left: -7px;
+            top: calc(2.5rem - 2px);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .timeline-item h4 {
+            font-family: var(--font-header);
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .timeline-item p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        footer {
+            background: #020202;
+            color: var(--text-primary);
+            padding: 3rem 2rem;
+            margin-top: 7rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .footer-info p {
+            font-family: var(--font-header);
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: -0.3px;
+        }
+
+        .footer-credits {
+            font-family: var(--font-header);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-align: right;
+        }
+
+        .credit-names {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #8e8e8e;
+            font-weight: 600;
+            transform: rotate(-1deg);
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .footer-credits:hover .credit-names {
+            color: #ffffff;
+            transform: rotate(0deg) scale(1.05);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Sosyal Medya Düğmeleri */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.2rem;
+            margin-bottom: 2.2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.4rem;
+            border-radius: 30px;
+            font-family: var(--font-header);
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-weight: 500;
+            letter-spacing: -0.2px;
+        }
+
+        .social-btn svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            transition: transform 0.4s ease;
+        }
+
+        .social-btn:hover {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+        }
+
+        .social-btn:hover svg {
+            transform: scale(1.1) rotate(6deg);
+        }
+
+        /* Kişisel X Butonu Vurgusu */
+        .social-btn.x-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Mobil Uyumluluk */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 4rem;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-text h2 {
+                font-size: 3.5rem;
+            }
+
+            .hero-image {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-portrait-split {
+                margin: 0 auto;
+                height: 360px;
+                max-width: 100%;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            nav ul {
+                gap: 2rem;
+            }
+
+            .hero-text h2 {
+                font-size: 2.8rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .biography {
+                padding: 2rem;
+            }
+
+            .app-card {
+                max-width: 450px;
+                margin: 0 auto;
+            }
+
+            .about-portrait-split {
+                height: 300px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+
+            .footer-info {
+                text-align: center;
+            }
+
+            .footer-credits {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hareketli Arka Plan Işıma Küreleri -->
+    <div class="bg-glow-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+    <header>
+        <nav>
+            <h1>🚀 ELON MUSK</h1>
+            <ul>
+                <li><a href="#about">Hakkında</a></li>
+                <li><a href="#applications">Uygulamalar</a></li>
+                <li><a href="#timeline">Zaman Çizelgesi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>Elon Reeve Musk</h2>
+                <p>Teknoloji Girişimcisi & İnovasyon Vizyoneri</p>
+                <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 300;">Elektrikli araçlar, uzay teknolojisi ve yapay zekaya devrim getiren düşünür</p>
+            </div>
+            <div class="hero-image">
+                <!-- Giriş Yazısının Sağındaki Yerel Siyah-Beyaz Portre Fotoğrafı -->
+                <img src="elon_musk_portrait.png" alt="Elon Musk Portre">
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="about">
+            <h2 class="about-header">
+                Hakkında
+                <span class="handwritten-text">0'DAN 100'E ELON</span>
+            </h2>
+            <div class="about-grid">
+                <div class="biography">
+                    <p>
+                        <strong>Elon Reeve Musk</strong> (doğum: 28 Haziran 1971), Güney Afrika'da doğmuş, halihazırda Amerika Birleşik Devletleri'nde yaşayan ve çalışan bir işletmeci ve mühendistir. Teknoloji dünyasında devrim yaratmış ve birçok başarılı girişimin kurucusu olmuştur.
+                    </p>
+
+                    <p>
+                        Elon Musk'ın başlıca hedefleri; insan hayatını sürdürülebilir enerji kaynaklarıyla korumak, Mars'a insan yerleştirmek ve yapay zeka teknolojisini güvenli bir şekilde geliştirmektir. Bu vizyonlar sayesinde dünyanın en nüfuzlu ve etkili işletmecilerinden biri haline gelmiştir.
+                    </p>
+
+                    <p>
+                        Elon Musk, çocukluğundan itibaren bilgisayara meraklı olmuş ve ilk bilgisayar programını 12 yaşında yazmıştır. Fen bilimleri ve matematikte üstün yetenekli olan Musk, üniversitede fizik ve ekonomi okumuştur.
+                    </p>
+
+                    <p>
+                        <strong>Başlıca Başarıları:</strong> Zip2, PayPal, Tesla Motors, SpaceX, Neuralink, The Boring Company, Starlink ve X (Twitter) gibi şirketleri kurmuş veya yönetmiştir. Bu şirketler kendi sahalarında başlıca aktörler olmuş ve teknolojik gelişmelerde öncü rol oynamıştır.
+                    </p>
+
+                    <p>
+                        Musk'ın çalışma tarzı, belirlediği hedefleri gerçekleştirmek için sınırsız çaba göstermesi ile bilinmektedir. Teknoloji ve yenilik konusundaki tutkusu, onu günümüz en etkileyici girişimciler arasında öne çıkarmıştır.
+                    </p>
+                </div>
+                <div class="about-portrait-split">
+                    <!-- Hakkında Bölümündeki Üç Bölmeli Split Fotoğraf Paneli -->
+                    <div class="split-panel">
+                        <img src="musk_childhood.png" alt="Elon Musk Çocukluk">
+                        <div class="split-label">Çocukluk</div>
+                    </div>
+                    <div class="split-panel">
+                        <img src="musk_youth.png" alt="Elon Musk Gençlik">
+                        <div class="split-label">Gençlik</div>
+                    </div>
+                    <div class="split-panel">
+                        <img src="musk_current.png" alt="Elon Musk Şimdiki Hali">
+                        <div class="split-label">Şimdiki Hali</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="applications">
+            <h2>Uygulamalar ve Şirketleri</h2>
+            <p style="font-size: 1.15rem; margin-bottom: 3rem; color: var(--text-muted); font-weight: 300;">
+                Elon Musk'ın kurduğu veya yönettiği başlıca şirketler ve projeler:
+            </p>
+            
+            <div class="applications">
+                <!-- TESLA CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Tesla Araba">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg" class="app-logo-img" alt="Tesla Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>⚡ Tesla</h3>
+                        <p>
+                            Elektrikli araçlar ve temiz enerji çözümleri sağlayan küresel şirketi. Tesla, otomotiv endüstrisinde elektrikleşmeye liderlik eder.
+                        </p>
+                        <a href="https://www.tesla.com" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- SPACEX CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="SpaceX Rocket">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/SpaceX-Logo-Xonly.svg" class="app-logo-img" alt="SpaceX Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>🚀 SpaceX</h3>
+                        <p>
+                            Uzay teknolojisi şirketi. Yeniden kullanılabilir roketler geliştirerek uzaya erişimi ucuzlaştırmış ve Mars'a ulaşmayı hedeflemektedir.
+                        </p>
+                        <a href="https://www.spacex.com" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- NEURALINK CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Neuralink Network">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Neuralink_logo.svg" class="app-logo-img" alt="Neuralink Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>🧠 Neuralink</h3>
+                        <p>
+                            Beyin-bilgisayar arayüzü teknolojisi geliştiren şirketi. İnsan ve yapay zeka arasında doğrudan bağlantı kurma hedefindedir.
+                        </p>
+                        <a href="https://www.neuralink.com" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- THE BORING COMPANY CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Boring Company Tunnel">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Boring_Company_Logo.svg" class="app-logo-img" alt="Boring Company Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>🕳️ The Boring Company</h3>
+                        <p>
+                            Tünel delme teknolojisi şirketi. Şehirlerdeki trafik sorunlarını çözmek için yer altında hızlı taşıt tünelleri inşa etmektedir.
+                        </p>
+                        <a href="https://www.boringcompany.com" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- X (TWITTER) CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="X Mobile">
+                        <!-- Şirket Profil Logosu (Siyah Arka Planlı) -->
+                        <div class="app-logo-badge dark-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/X_logo_2023_%28white%29.svg" class="app-logo-img" alt="X Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>𝕏 X (Twitter)</h3>
+                        <p>
+                            Dünya çapında haber ve sosyal medya platformu. Elon Musk, 2022'de Twitter'ı satın almış ve X olarak yeniden adlandırmıştır.
+                        </p>
+                        <a href="https://www.x.com" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- PAYPAL CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="PayPal Transaction">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="app-logo-img" alt="PayPal Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>💰 PayPal (Eski)</h3>
+                        <p>
+                            Çevrimiçi ödeme sistemi. Musk'ın başında bulunduğu dönemde şirketi birleştirmiş ve Konfinity şirketiyle X.com'u PayPal olarak yeniden adlandırmıştır.
+                        </p>
+                        <a href="https://www.paypal.com" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- STARLINK CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Starlink Orbit">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Starlink_Logo.svg" class="app-logo-img" alt="Starlink Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>📡 Starlink</h3>
+                        <p>
+                            Küresel uydu internet hizmeti. SpaceX'in bir bölümü olarak dünyanın her yerine internet ulaştırmayı hedeflemektedir.
+                        </p>
+                        <a href="https://www.starlink.com" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- ZIP2 CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Zip2 Retro">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Zip2_logo.png" class="app-logo-img" alt="Zip2 Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>🌐 Zip2 (Eski)</h3>
+                        <p>
+                            Web'de harita ve rehber hizmeti sağlayan ilk şirketi. 1995'te kurulmuş ve 1997'de Compaq tarafından satın alınmıştır.
+                        </p>
+                        <a href="https://en.wikipedia.org/wiki/Zip2" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="timeline">
+            <h2>Zaman Çizelgesi</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div>
+                        <h4>1971</h4>
+                        <p>Elon Reeve Musk, Güney Afrika'da doğmuştur.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>1983</h4>
+                        <p>12 yaşında ilk bilgisayar oyununu "Blastar" adıyla yazar ve 500 dolar karşılığında satar.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>1995</h4>
+                        <p>Zip2'yi kurmuş ve San Francisco'ya taşınmıştır. İlk web tabanlı şehir rehberi ve harita servisi olmuştur.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>1997</h4>
+                        <p>Zip2, Compaq tarafından 307 milyon dolara satın alınmıştır.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>1999</h4>
+                        <p>X.com'u kurmuş ve çevrimiçi finansal hizmetler sağlamıştır.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2000</h4>
+                        <p>X.com, Confinity ile birleşerek PayPal olarak adlandırılmıştır.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2002</h4>
+                        <p>PayPal, eBay tarafından 1.5 milyar dolara satın alınmıştır. Musk, SpaceX'i kurmuştur.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2004</h4>
+                        <p>Tesla Motors kurulmuş ve Musk, başkanı olmuştur.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2008</h4>
+                        <p>SpaceX'in Falcon 1 roketi ilk kez başarıyla fırlatılmış. Tesla Roadster piyasaya sürülmüştür.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2010</h4>
+                        <p>Tesla, Genel Motors ile ortaklık anlaşması imzalamıştır. SpaceX, NASA ile ticari kargo sözleşmesi imzalamıştır.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2012</h4>
+                        <p>SpaceX Dragon, ISS'ye kargo taşımıştır. Tesla Model S piyasaya sürülmüştür.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2016</h4>
+                        <p>Tesla, SolarCity'i 2.6 milyar dolara satın almıştır. Neuralink kurulmuştur.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2020</h4>
+                        <p>Tesla, S&P 500'e katılmıştır. SpaceX, ilk insanlı görevini başarıyla gerçekleştirmiştir.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2022</h4>
+                        <p>Elon Musk, Twitter'ı 44 milyar dolara satın almıştır.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div>
+                        <h4>2023</h4>
+                        <p>Twitter, X olarak yeniden adlandırılmıştır. Neuralink, insan deneylerine başlamıştır.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://x.com/elonmusk" target="_blank" class="social-btn x-btn">
+                <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                <span>@elonmusk</span>
+            </a>
+            <a href="https://x.com/Tesla" target="_blank" class="social-btn">
+                <span>Tesla</span>
+            </a>
+            <a href="https://x.com/SpaceX" target="_blank" class="social-btn">
+                <span>SpaceX</span>
+            </a>
+            <a href="https://x.com/neuralink" target="_blank" class="social-btn">
+                <span>Neuralink</span>
+            </a>
+            <a href="https://x.com/boringcompany" target="_blank" class="social-btn">
+                <span>The Boring Co.</span>
+            </a>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-info">
+                <p>&copy; 2026 Elon Musk Bilgi Sayfası | Tüm Hakları Saklıdır</p>
+                <p style="margin-top: 0.5rem; font-size: 0.95rem; color: var(--text-muted); font-weight: 300;">Modern, Sanatsal & Monokrom Tasarım</p>
+            </div>
+            <div class="footer-credits">
+                proje yapıcıları; <span class="credit-names">KAYRA ANIL DOĞRU & EMİR KAYRA DOĞAN</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
