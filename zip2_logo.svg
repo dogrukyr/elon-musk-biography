@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <rect width="100" height="100" rx="50" fill="#0B2F64"/>
+  <circle cx="50" cy="50" r="30" stroke="#00A2E8" stroke-width="2" fill="none" opacity="0.6"/>
+  <ellipse cx="50" cy="50" rx="30" ry="10" stroke="#00A2E8" stroke-width="2" fill="none" opacity="0.6"/>
+  <ellipse cx="50" cy="50" rx="10" ry="30" stroke="#00A2E8" stroke-width="2" fill="none" opacity="0.6"/>
+  <path fill="#F3A530" d="M42 35 L68 45 L52 50 L48 68 Z"/>
+  <text x="50" y="85" font-family="'Space Grotesk', sans-serif" font-weight="bold" font-size="14" fill="#FFFFFF" text-anchor="middle">Zip2</text>
+</svg>

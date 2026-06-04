@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <rect width="600" height="380" fill="#000000"/>
+  <rect x="0" y="0" width="600" height="45" fill="#090909" stroke="#1c1c1c" stroke-width="1"/>
+  <text x="300" y="28" font-family="'Space Grotesk', sans-serif" font-weight="bold" font-size="16" fill="#ffffff" text-anchor="middle">Grok 2.0</text>
+  <circle cx="360" cy="22" r="4" fill="#ff6600"/>
+  <path d="M 560 90 L 300 90 A 10 10 0 0 0 290 100 L 290 120 A 10 10 0 0 0 300 130 L 560 130 Z" fill="#1b1c1e"/>
+  <text x="545" y="115" font-family="'Inter', sans-serif" font-size="13" fill="#ffffff" text-anchor="end">Mars'ta hayat kurmak neden önemli?</text>
+  <circle cx="45" cy="180" r="16" fill="#111" stroke="#222" stroke-width="1"/>
+  <path fill="#ff6600" d="M37 187 L47 175 L45 175 L35 187 Z"/>
+  <path fill="#ffffff" d="M41 187 L51 175 L49 175 L39 187 Z"/>
+  <path d="M 75 160 L 520 160 A 10 10 0 0 1 530 170 L 530 290 A 10 10 0 0 1 520 300 L 75 300 Z" fill="#0d0d0d" stroke="#1f1f1f" stroke-width="1"/>
+  <text x="95" y="188" font-family="'Inter', sans-serif" font-size="13" fill="#e0e0e0">
+    <tspan x="95" dy="0" font-weight="bold" fill="#ff6600">Grok:</tspan>
+    <tspan x="95" dy="22">Çünkü tek bir gezegende kalmak, bütün yumurtaları tek bir</tspan>
+    <tspan x="95" dy="20">sepete koymaya benzer. Eğer Dünya'ya dev bir asteroid çarparsa,</tspan>
+    <tspan x="95" dy="20">dinozorlar gibi tarihe karışmak istemeyiz. Ayrıca Mars'ta</tspan>
+    <tspan x="95" dy="20">yerçekimi daha az, yani orada smaç basmak çok daha kolay!</tspan>
+    <tspan x="95" dy="20">Ve kim kırmızı bir gezegende tatil yapmak istemez ki?</tspan>
+  </text>
+  <rect x="25" y="325" width="550" height="36" rx="18" fill="#111" stroke="#222" stroke-width="1"/>
+  <text x="45" y="348" font-family="'Inter', sans-serif" font-size="12" fill="#555">Mesajınızı yazın...</text>
+  <circle cx="550" cy="343" r="12" fill="#ffffff"/>
+  <path d="M546 343 L550 339 L554 343 M550 339 L550 347" stroke="#000" stroke-width="2" fill="none"/>
+</svg>

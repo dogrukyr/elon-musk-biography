@@ -521,7 +521,7 @@
             z-index: 10;
             transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
             overflow: hidden;
-            padding: 8px;
+            padding: 0px;
         }
 
         /* Koyu Logolar için Siyah Badge */
@@ -848,6 +848,538 @@
                 text-align: center;
             }
         }
+
+        /* ========================================== */
+        /* YAPAY ZEKA ASİSTANI BÖLÜMÜ TASARIMI       */
+        /* ========================================== */
+        #ai-assistant {
+            margin: 7rem 0;
+        }
+
+        .ai-container {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 3.5rem;
+            margin-top: 2rem;
+            align-items: stretch;
+        }
+
+        .ai-chat-box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            height: 540px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .chat-header {
+            padding: 1.2rem 1.8rem;
+            background: rgba(10, 10, 10, 0.85);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .chat-status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00e676;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px #00e676;
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 230, 118, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
+        }
+
+        .chat-header h4 {
+            font-family: var(--font-header);
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .clear-chat-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-family: var(--font-header);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .clear-chat-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 1.8rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            scroll-behavior: smooth;
+        }
+
+        /* Mesaj Balonları */
+        .message {
+            display: flex;
+            width: 100%;
+            animation: slideInMsg 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideInMsg {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-message {
+            justify-content: flex-start;
+        }
+
+        .user-message {
+            justify-content: flex-end;
+        }
+
+        .message-bubble {
+            max-width: 80%;
+            padding: 1rem 1.4rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        .ai-message .message-bubble {
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            border-top-left-radius: 4px;
+        }
+
+        .user-message .message-bubble {
+            background: #ffffff;
+            color: #000000;
+            font-weight: 400;
+            border-top-right-radius: 4px;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.05);
+        }
+
+        .message-bubble strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .user-message .message-bubble strong {
+            color: #000000;
+            font-weight: 700;
+        }
+
+        .message-bubble ul {
+            margin-top: 0.6rem;
+            padding-left: 1.2rem;
+            list-style-type: square;
+        }
+
+        .message-bubble li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Yazıyor Göstergesi (Typing Indicator) */
+        .typing-indicator {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            padding: 0.6rem 1.2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            border-top-left-radius: 4px;
+            width: fit-content;
+            margin-left: 1.8rem;
+            margin-bottom: 0.8rem;
+            margin-top: -0.4rem;
+            animation: slideInMsg 0.3s ease;
+        }
+
+        .typing-indicator span {
+            width: 6px;
+            height: 6px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            display: inline-block;
+            animation: bounceTyping 1.4s infinite ease-in-out both;
+        }
+
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounceTyping {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+
+        /* Giriş Alanı */
+        .chat-input-area {
+            padding: 1.2rem 1.8rem;
+            background: rgba(10, 10, 10, 0.85);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .chat-input-area input {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.85rem 1.2rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--border-hover);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.03);
+        }
+
+        .chat-input-area button {
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ffffff;
+            border-radius: 8px;
+            padding: 0.85rem 1.8rem;
+            font-family: var(--font-header);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .chat-input-area button:hover {
+            background: #000000;
+            color: #ffffff;
+            border-color: #ffffff;
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Yan Panel - Hızlı Öneriler */
+        .ai-suggestions-panel {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-suggestions-panel h4 {
+            font-family: var(--font-header);
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .ai-suggestions-panel p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.8rem;
+            font-weight: 300;
+        }
+
+        .suggestion-tags {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            overflow-y: auto;
+        }
+
+        .tag-btn {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.75rem 1.2rem;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-weight: 300;
+        }
+
+        .tag-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border-color: var(--border-hover);
+            transform: translateX(6px);
+        }
+
+        /* YÜZEN SOHBET BALONU (FLOATING WIDGET) STİLLERİ */
+        .floating-chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            font-family: var(--font-body);
+        }
+
+        .floating-chat-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ffffff;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.08), 0 0 20px rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .floating-chat-btn:hover {
+            transform: scale(1.08) translateY(-4px);
+            box-shadow: 0 15px 35px rgba(255, 255, 255, 0.15), 0 0 25px rgba(255, 255, 255, 0.08);
+        }
+
+        .floating-chat-btn svg {
+            transition: transform 0.4s ease;
+        }
+
+        .floating-chat-btn:hover svg {
+            transform: rotate(8deg) scale(1.05);
+        }
+
+        .floating-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #00e676;
+            color: #000000;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000;
+            box-shadow: 0 0 8px rgba(0, 230, 118, 0.6);
+            animation: pulseBadge 2.5s infinite;
+        }
+
+        @keyframes pulseBadge {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        .floating-chat-panel {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            width: 380px;
+            height: 480px;
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            pointer-events: none;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: bottom right;
+        }
+
+        .floating-chat-panel.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .floating-chat-header {
+            padding: 1rem 1.4rem;
+            background: rgba(5, 5, 5, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .floating-chat-header h4 {
+            font-family: var(--font-header);
+            font-size: 1rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .close-floating-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .close-floating-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .floating-chat-messages {
+            flex-grow: 1;
+            padding: 1.4rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            scroll-behavior: smooth;
+        }
+
+        .floating-chat-messages::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .floating-chat-messages .message-bubble {
+            font-size: 0.9rem;
+            padding: 0.8rem 1.1rem;
+        }
+
+        .floating-chat-input {
+            padding: 1rem 1.4rem;
+            background: rgba(5, 5, 5, 0.95);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .floating-chat-input input {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.7rem 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .floating-chat-input input:focus {
+            border-color: var(--border-hover);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .floating-chat-input button {
+            background: #ffffff;
+            color: #000000;
+            border: 1px solid #ffffff;
+            border-radius: 8px;
+            padding: 0.7rem 1.2rem;
+            font-family: var(--font-header);
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .floating-chat-input button:hover {
+            background: #000000;
+            color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        /* MOBİL UYUMLULUK DÜZENLEMELERİ */
+        @media (max-width: 992px) {
+            .ai-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .ai-suggestions-panel {
+                order: 2;
+            }
+            .ai-chat-box {
+                order: 1;
+                height: 480px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .floating-chat-widget {
+                bottom: 20px;
+                right: 20px;
+            }
+            .floating-chat-panel {
+                width: calc(100vw - 40px);
+                height: 440px;
+                bottom: 75px;
+            }
+            .ai-chat-box {
+                height: 420px;
+            }
+            .chat-input-area, .chat-header {
+                padding: 1rem 1.2rem;
+            }
+            .chat-messages {
+                padding: 1.2rem;
+            }
+            .suggestion-tags {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 0.6rem;
+            }
+            .tag-btn {
+                font-size: 0.85rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+        /* ========================================== */
+        /* END OF YAPAY ZEKA ASİSTANI BÖLÜMÜ          */
+        /* ========================================== */
     </style>
 </head>
 <body>
@@ -928,6 +1460,61 @@
             </div>
         </section>
 
+        <!-- YAPAY ZEKA ASİSTANI BÖLÜMÜ -->
+        <section id="ai-assistant">
+            <h2 class="about-header">
+                Akıllı Asistan
+                <span class="handwritten-text">ELON'A SORUN</span>
+            </h2>
+            <p style="font-size: 1.15rem; margin-bottom: 2rem; color: var(--text-muted); font-weight: 300;">
+                Elon Musk hakkında aradığınız bilgi? Yapay zeka destekli asistanımıza sorun, anında doğru ve detaylı yanıtlar alın.
+            </p>
+            <div class="ai-container">
+                <div class="ai-chat-box">
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <span class="chat-status-dot"></span>
+                            <h4>Elon-AI Expert v2.0 (Hibrit Mod)</h4>
+                        </div>
+                        <button class="clear-chat-btn" onclick="clearAIHistory()">Geçmişi Temizle</button>
+                    </div>
+                    <div class="chat-messages" id="chat-messages-container">
+                        <div class="message ai-message">
+                            <div class="message-bubble">
+                                Merhaba! Ben Elon-AI asistanıyım. Benimle <strong>Elon Musk</strong>'ın hayatı, şirketleri veya serveti hakkında konuşabileceğiniz gibi, günlük sohbetler (örn: 'naber', 'nasılsın' gibi) de dahil <strong>akla gelebilecek diğer tüm genel konularda da</strong> yazışabilirsiniz. Sormak istediğiniz şey nedir?
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="chat-typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input-field" placeholder="Sorunuzu buraya yazın... (Örn: Mars vizyonu nedir?)" onkeydown="checkChatEnter(event)">
+                        <button id="chat-send-btn" onclick="sendChatMessage()">Gönder</button>
+                    </div>
+                </div>
+                
+                <div class="ai-suggestions-panel">
+                    <h4>Hızlı Soru Etiketleri</h4>
+                    <p>Merak edilen popüler konulardan birine tıklayarak anında yanıt alabilirsiniz:</p>
+                    <div class="suggestion-tags">
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Elon Musk kimdir?')">🚀 Elon Musk kimdir?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Tesla\'yı neden kurdu?')">⚡ Tesla'yı neden kurdu?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Mars vizyonu nedir?')">🔴 Mars vizyonu nedir?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Çocukluğu nasıl geçti?')">🧒 Çocukluğu nasıl geçti?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Neuralink ne işe yarar?')">🧠 Neuralink ne işe yarar?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('12 yaşında ne yaptı?')">🎮 12 yaşında ne yaptı?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Serveti ne kadar?')">💰 Serveti ne kadar?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Twitter\'ı neden satın aldı?')">𝕏 X'i neden satın aldı?</button>
+                        <button class="tag-btn" onclick="askSuggestedQuestion('Yapay zeka hakkındaki görüşü nedir?')">🤖 Yapay zeka görüşü</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <section id="applications">
             <h2>Uygulamalar ve Şirketleri</h2>
             <p style="font-size: 1.15rem; margin-bottom: 3rem; color: var(--text-muted); font-weight: 300;">
@@ -939,10 +1526,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Tesla Araba">
+                        <img src="tesla_app_screenshot.png" class="app-cover-img" alt="Tesla Araba">
                         <!-- Şirket Profil Logosu -->
                         <div class="app-logo-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/bd/Tesla_Motors.svg" class="app-logo-img" alt="Tesla Logo">
+                            <img src="tesla_logo.svg" class="app-logo-img" alt="Tesla Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -958,10 +1545,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="SpaceX Rocket">
+                        <img src="spacex_ui_screenshot.png" class="app-cover-img" alt="SpaceX Rocket">
                         <!-- Şirket Profil Logosu -->
                         <div class="app-logo-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/SpaceX-Logo-Xonly.svg" class="app-logo-img" alt="SpaceX Logo">
+                            <img src="spacex_logo.svg" class="app-logo-img" alt="SpaceX Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -977,10 +1564,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Neuralink Network">
+                        <img src="neuralink_app_screenshot.png" class="app-cover-img" alt="Neuralink Network">
                         <!-- Şirket Profil Logosu -->
                         <div class="app-logo-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Neuralink_logo.svg" class="app-logo-img" alt="Neuralink Logo">
+                            <img src="neuralink_logo.svg" class="app-logo-img" alt="Neuralink Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -996,10 +1583,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Boring Company Tunnel">
+                        <img src="boring_co_screenshot.png" class="app-cover-img" alt="Boring Company Tunnel">
                         <!-- Şirket Profil Logosu -->
                         <div class="app-logo-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/The_Boring_Company_Logo.svg" class="app-logo-img" alt="Boring Company Logo">
+                            <img src="boring_logo.svg" class="app-logo-img" alt="Boring Company Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -1015,10 +1602,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="X Mobile">
-                        <!-- Şirket Profil Logosu (Siyah Arka Planlı) -->
-                        <div class="app-logo-badge dark-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/X_logo_2023_%28white%29.svg" class="app-logo-img" alt="X Logo">
+                        <img src="x_app_screenshot.png" class="app-cover-img" alt="X Mobile">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="x_logo.svg" class="app-logo-img" alt="X Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -1034,10 +1621,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="PayPal Transaction">
+                        <img src="paypal_app_screenshot.png" class="app-cover-img" alt="PayPal Transaction">
                         <!-- Şirket Profil Logosu -->
                         <div class="app-logo-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b5/PayPal.svg" class="app-logo-img" alt="PayPal Logo">
+                            <img src="paypal_logo.svg" class="app-logo-img" alt="PayPal Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -1053,10 +1640,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Starlink Orbit">
+                        <img src="starlink_screenshot.svg" class="app-cover-img" alt="Starlink Orbit">
                         <!-- Şirket Profil Logosu -->
                         <div class="app-logo-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Starlink_Logo.svg" class="app-logo-img" alt="Starlink Logo">
+                            <img src="starlink_logo.svg" class="app-logo-img" alt="Starlink Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -1072,10 +1659,10 @@
                 <div class="app-card">
                     <div class="app-image-container">
                         <!-- Şirket Görseli -->
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80" class="app-cover-img" alt="Zip2 Retro">
+                        <img src="zip2_screenshot.svg" class="app-cover-img" alt="Zip2 Retro">
                         <!-- Şirket Profil Logosu -->
                         <div class="app-logo-badge">
-                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/Zip2_logo.png" class="app-logo-img" alt="Zip2 Logo">
+                            <img src="zip2_logo.svg" class="app-logo-img" alt="Zip2 Logo">
                         </div>
                     </div>
                     <div class="app-content">
@@ -1084,6 +1671,44 @@
                             Web'de harita ve rehber hizmeti sağlayan ilk şirketi. 1995'te kurulmuş ve 1997'de Compaq tarafından satın alınmıştır.
                         </p>
                         <a href="https://en.wikipedia.org/wiki/Zip2" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- GROK CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="grok_screenshot.svg" class="app-cover-img" alt="Grok AI Interface">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="grok_logo.svg" class="app-logo-img" alt="Grok Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>🤖 xAI / Grok</h3>
+                        <p>
+                            Elon Musk tarafından 2023 yılında kurulan xAI şirketinin geliştirdiği, X platformuna entegre çalışan ve esprili yanıtlar verebilen yapay zeka asistanı.
+                        </p>
+                        <a href="https://x.com/i/grok" target="_blank" class="app-link">Ziyaret Et →</a>
+                    </div>
+                </div>
+
+                <!-- BLASTAR CARD -->
+                <div class="app-card">
+                    <div class="app-image-container">
+                        <!-- Şirket Görseli -->
+                        <img src="blastar_screenshot.svg" class="app-cover-img" alt="Blastar Game Screen">
+                        <!-- Şirket Profil Logosu -->
+                        <div class="app-logo-badge">
+                            <img src="blastar_logo.svg" class="app-logo-img" alt="Blastar Logo">
+                        </div>
+                    </div>
+                    <div class="app-content">
+                        <h3>🎮 Blastar Oyunu</h3>
+                        <p>
+                            Elon Musk'ın henüz 12 yaşındayken (1983) BASIC dilinde yazdığı uzay temalı retro video oyunu. Bu oyunu 500 dolara satarak ilk ticari başarısını elde etmiştir.
+                        </p>
+                        <a href="https://blastar-1983.netlify.app" target="_blank" class="app-link">Ziyaret Et →</a>
                     </div>
                 </div>
             </div>
@@ -1229,5 +1854,531 @@
             </div>
         </div>
     </footer>
+
+    <!-- YÜZEN SOHBET BALONU (FLOATING WIDGET) -->
+    <div class="floating-chat-widget" id="floating-chat-widget">
+        <button class="floating-chat-btn" id="floating-chat-btn" onclick="toggleFloatingChat()">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="floating-badge">1</span>
+        </button>
+        <div class="floating-chat-panel" id="floating-chat-panel">
+            <div class="floating-chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-status-dot"></span>
+                    <h4>Elon-AI Asistanı (Hibrit)</h4>
+                </div>
+                <button class="close-floating-btn" onclick="toggleFloatingChat()">×</button>
+            </div>
+            <div class="floating-chat-messages" id="floating-chat-messages-container">
+                <div class="message ai-message">
+                    <div class="message-bubble">
+                        Merhaba! 🚀 Benimle Elon Musk hakkında konuşabileceğiniz gibi günlük sohbetler de edebilir ve istediğiniz her konuyu sorabilirsiniz. Bugün size nasıl yardımcı olabilirim?
+                    </div>
+                </div>
+            </div>
+            <!-- Typing Indicator for Floating -->
+            <div class="typing-indicator" id="floating-typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="floating-chat-input">
+                <input type="text" id="floating-input-field" placeholder="Sorunuzu yazın..." onkeydown="checkFloatingEnter(event)">
+                <button id="floating-send-btn" onclick="sendFloatingMessage()">Gönder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YAPAY ZEKA VE İLETİŞİM SCRİPTİ -->
+    <script>
+        // ==========================================
+        // ELON MUSK YAPAY ZEKA BİLGİ BANKASI (KB)
+        // ==========================================
+        const elonKB = [
+            {
+                id: "kimdir",
+                keywords: ["kimdir", "biyografi", "hayati", "ozet", "kim", "elon musk", "musk kim"],
+                title: "Elon Musk Kimdir?",
+                answer: "<strong>Elon Reeve Musk</strong>, 28 Haziran 1971 doğumlu Güney Afrikalı-Amerikalı mühendis, teknoloji girişimcisi ve fütüristtir. Tesla, SpaceX, Neuralink, X (Twitter), Boring Company ve xAI gibi çığır açan şirketlerin kurucusu, yöneticisi veya ana hissedarıdır. Temel amacı dünyayı sürdürülebilir enerjiye geçirmek ve insanlığı çok gezegenli bir tür haline getirerek Mars'a yerleştirmektir."
+            },
+            {
+                id: "dogum",
+                keywords: ["dogum", "nereli", "nerede dogdu", "ne zaman dogdu", "dogum tarihi", "dogum yeri", "pretoria", "guney afrika"],
+                title: "Elon Musk Nerede ve Ne Zaman Doğdu?",
+                answer: "Elon Musk, <strong>28 Haziran 1971</strong> tarihinde Güney Afrika Cumhuriyeti'nin üç başkentinden biri olan <strong>Pretoria</strong> şehrinde doğmuş ve orada büyümüştür."
+            },
+            {
+                id: "yas",
+                keywords: ["kac yasinda", "yasi", "dogum yili", "kac yilinda dogdu"],
+                title: "Elon Musk Kaç Yaşında?",
+                answer: "Elon Musk, 28 Haziran 1971 doğumludur. Şu anda <strong>54 yaşındadır</strong> (2026 yılı itibarıyla)."
+            },
+            {
+                id: "cocukluk",
+                keywords: ["cocukluk", "cocuklugu", "genc", "genclik", "kucukken", "buyudu", "zorbalik"],
+                title: "Elon Musk'ın Çocukluğu Nasıl Geçti?",
+                answer: "Elon Musk'ın çocukluğu Pretoria, Güney Afrika'da geçmiştir. Oldukça içe dönük ve kitap kurdu bir çocuktu; günde 10 saate yakın kitap okuduğu bilinirdi. Okulda diğer çocuklar tarafından sık sık akran zorbalığına maruz kalmış, hatta bir keresinde merdivenlerden aşağı itilerek hastanelik olmuştur. 10 yaşında bilgisayarlarla tanışmış ve kendi kendine programlama öğrenmiştir."
+            },
+            {
+                id: "egitim",
+                keywords: ["egitim", "okul", "universite", "okudu", "diploma", "fizik", "ekonomi", "stanford", "queen", "pennsylvania"],
+                title: "Elon Musk'ın Eğitim Hayatı Nedir?",
+                answer: "Elon Musk'ın eğitim hayatı oldukça parlaktır: <br><ul><li>Kanada'daki <strong>Queen's Üniversitesi</strong>'nde 2 yıl eğitim aldı.</li><li>Ardından ABD'deki <strong>Pennsylvania Üniversitesi</strong>'ne geçiş yaparak <strong>Fizik</strong> ve <strong>Ekonomi</strong> alanlarında çift anadal lisans derecesiyle mezun oldu.</li><li>1995 yılında <strong>Stanford Üniversitesi</strong>'nde Uygulamalı Fizik alanında doktora programına kabul edildi. Ancak internet dünyasındaki fırsatları kaçırmamak için başladıktan sadece 2 gün sonra okulu bırakıp ilk şirketi Zip2'yi kurdu.</li></ul>"
+            },
+            {
+                id: "sirketler",
+                keywords: ["sirket", "sirketleri", "kac sirket", "hangileri", "kurdugu", "isleri", "yonettigi", "markalari"],
+                title: "Elon Musk'ın Şirketleri Hangileridir?",
+                answer: "Elon Musk'ın kurduğu, yönettiği veya satın aldığı başlıca şirketler şunlardır: <br><ul><li><strong>⚡ Tesla:</strong> Elektrikli araçlar ve temiz enerji çözümleri şirketi.</li><li><strong>🚀 SpaceX:</strong> Havacılık, roketçilik ve uzay taşımacılığı şirketi.</li><li><strong>🧠 Neuralink:</strong> Beyin-bilgisayar arayüzü ve implant teknolojileri.</li><li><strong>🕳️ The Boring Company:</strong> Şehir içi trafik için tünel delme şirketi.</li><li><strong>📡 Starlink:</strong> SpaceX bünyesinde küresel uydu internet ağı.</li><li><strong>𝕏 X (eski adıyla Twitter):</strong> Küresel sosyal medya platformu.</li><li><strong>🤖 xAI:</strong> Güvenli yapay zeka sistemleri ve Grok'u geliştiren şirket.</li><li><strong>💰 PayPal (X.com):</strong> Çevrimiçi finansal ödeme sistemi (eBay'e satıldı).</li><li><strong>🌐 Zip2:</strong> İlk şirketi (şehir rehberi), Compaq'e satıldı.</li></ul>"
+            },
+            {
+                id: "tesla",
+                keywords: ["tesla", "elektrikli arac", "otomobil", "araba", "model s", "model 3", "model x", "model y", "cybertruck", "roadster", "pil", "sarj"],
+                title: "Tesla Şirketi Nedir?",
+                answer: "⚡ <strong>Tesla:</strong> 2003 yılında kurulan şirkete Elon Musk, 2004 yılında A Serisi fonlamaya liderlik ederek katılmıştır. Elektrikli otomobillerin (Model S, Model 3, Model X, Model Y, Roadster ve Cybertruck) yanı sıra lityum iyon piller, güneş panelleri ve enerji depolama sistemleri üretir. Tesla'nın temel amacı, dünyayı <strong>sürdürülebilir enerjiye geçiş sürecini hızlandırmaktır</strong>."
+            },
+            {
+                id: "spacex",
+                keywords: ["spacex", "roket", "uzay", "falcon 9", "falcon heavy", "starship", "nasa", "firlatma", "astronot", "dikey inis"],
+                title: "SpaceX Şirketi Nedir?",
+                answer: "🚀 <strong>SpaceX (Space Exploration Technologies):</strong> 2002 yılında Elon Musk tarafından uzay taşımacılığı maliyetlerini düşürmek ve <strong>Mars'ta insan kolonisi kurmak</strong> amacıyla kurulmuştur. Falcon 1, Falcon 9 ve Falcon Heavy roketlerini, Dragon uzay araçlarını ve dünyanın en güçlü roketi olan tamamen yeniden kullanılabilir <strong>Starship</strong>'i geliştirmiştir. Roketleri dikey olarak dünyaya geri indiren ve tekrar fırlatan ilk özel şirkettir."
+            },
+            {
+                id: "neuralink",
+                keywords: ["neuralink", "beyin", "cip", "insan deneyi", "arayuz", "felc", "noroloji", "implant", "telepati"],
+                title: "Neuralink Nedir ve Ne İşe Yarar?",
+                answer: "🧠 <strong>Neuralink:</strong> 2016 yılında kurulan bir nöroteknoloji şirketidir. Temel amacı, insan beynine yerleştirilecek implantlar (çipler) sayesinde beyin ve bilgisayarlar arasında doğrudan, yüksek hızlı bir bağlantı kurmaktır. İlk aşamada felç, körlük, Parkinson ve Alzheimer gibi nörolojik hastalıkları tedavi etmeyi; uzun vadede ise insan zekasını yapay zeka (AI) ile birleştirmeyi hedefler. İnsan üzerindeki ilk başarılı çip denemeleri (Telepathy) 2024 yılında başlamıştır."
+            },
+            {
+                id: "boring",
+                keywords: ["boring", "boring company", "tunel", "trafik", "las vegas loop", "kazma", "delme"],
+                title: "The Boring Company Nedir?",
+                answer: "🕳️ <strong>The Boring Company:</strong> Şehirlerdeki yoğun trafik sorununu çözmek amacıyla 2016 yılında kurulmuş tünel kazma şirketidir. Yer altından hızlı ve otonom elektrikli araç tünelleri (Loop sistemleri) inşa etmektedir. Las Vegas'ta aktif tünel ağları bulunmakta olup şehir içi trafiği minimuma indirmeyi hedefler."
+            },
+            {
+                id: "x_twitter",
+                keywords: ["twitter", "x.com", "satin aldi", "tweet", "sosyal medya", "kac para", "44 milyar", "x neden"],
+                title: "Twitter'ı / X'i Neden Satın Aldı?",
+                answer: "𝕏 <strong>X (Twitter):</strong> Elon Musk, 2022'nin Ekim ayında Twitter'ı <strong>44 milyar dolara</strong> satın almış ve adını 'X' olarak değiştirmiştir. X platformunu sadece bir sosyal medya kanalı olmaktan çıkarıp ödeme sistemleri, finansal işlemler, görüntülü görüşmeler, iş ilanları ve yapay zekayı bir arada barındıran bir <strong>'Her Şeyin Uygulaması' (Everything App)</strong> haline getirmeyi hedeflemektedir."
+            },
+            {
+                id: "starlink",
+                keywords: ["starlink", "uydu", "internet", "gokyuzu", "kuresel internet", "baglanti"],
+                title: "Starlink Nedir?",
+                answer: "📡 <strong>Starlink:</strong> SpaceX tarafından işletilen ve dünya yörüngesindeki binlerce küçük uydudan oluşan küresel bir internet ağıdır. Altyapı yatırımlarının yetersiz olduğu kırsal, dağlık veya felaket bölgeleri dahil dünyanın her yerine yüksek hızlı ve düşük gecikmeli geniş bant internet ulaştırmayı amaçlar."
+            },
+            {
+                id: "blastar",
+                keywords: ["blastar", "oyun", "12 yas", "ilk yazilim", "ilk program", "500 dolar", "kod yazdi"],
+                title: "Blastar Oyunu Nedir?",
+                answer: "🎮 <strong>Blastar Oyunu:</strong> Elon Musk, henüz 12 yaşındayken (1983 yılında) Commodore VIC-20 bilgisayarında BASIC diliyle 'Blastar' adında uzay temalı bir bilgisayar oyunu yazmıştır. Bu oyunu PC and Office Technology adlı dergiye <strong>500 dolar</strong> karşılığında satarak ilk girişimcilik gelirini elde etmiştir."
+            },
+            {
+                id: "servet",
+                keywords: ["servet", "para", "kac para", "zengin", "milyarder", "kac milyar", "net worth", "hisseleri", "parasi"],
+                title: "Elon Musk'ın Serveti Ne Kadar?",
+                answer: "💰 <strong>Serveti:</strong> Elon Musk, dünyanın en zengin insanları listesinde genellikle zirvededir. Servetinin büyük çoğunluğu nakit paradan ziyade Tesla ve SpaceX şirketlerindeki hisse senetlerine bağlıdır. Bu nedenle serveti piyasa değerlerine göre sürekli değişmekle birlikte ortalama <strong>200 - 250 milyar dolar</strong> bandında seyretmektedir."
+            },
+            {
+                id: "mars",
+                keywords: ["mars", "marsa gitmek", "koloni", "insanlik", "kizil gezegen", "sehir", "2050", "uzay plani"],
+                title: "Elon Musk'ın Mars Planı ve Vizyonu Nedir?",
+                answer: "🔴 <strong>Mars Vizyonu:</strong> Musk'ın en büyük hayali, insanlığı çok gezegenli bir tür haline getirerek yok olma riskini ortadan kaldırmaktır. <strong>2050 yılına kadar</strong> SpaceX Starship roketleriyle Mars'a 1 milyon insan taşımayı ve orada kendi kendine yeten, bağımsız bir şehir kurmayı hedeflemektedir. Starship roketi tamamen bu vizyon doğrultusunda tasarlanmaktadır."
+            },
+            {
+                id: "yapay_zeka",
+                keywords: ["yapay zeka", "ai", "grok", "xai", "openai", "tehdit", "varolussal", "chatgpt", "yapay zeka gorusu"],
+                title: "Elon Musk'ın Yapay Zeka Hakkındaki Görüşü Nedir?",
+                answer: "🤖 <strong>Yapay Zeka Görüşü ve xAI:</strong> Elon Musk, yapay zekanın (AI) insanlık için kontrolsüz gelişirse varoluşsal bir tehdit oluşturabileceğini savunmaktadır. Bu tehlikeyi dengelemek ve gerçeği arayan güvenli bir yapay zeka üretmek amacıyla 2023 yılında <strong>xAI</strong> şirketini kurmuş ve X platformuna entegre çalışan <strong>Grok</strong> yapay zekasını geliştirmiştir. Ayrıca, 2015 yılında OpenAI'ın (ChatGPT'nin geliştiricisi) kurucu ortakları arasında yer almış ancak daha sonra yönetimle vizyon uyuşmazlığı nedeniyle 2018'de ayrılmıştır."
+            },
+            {
+                id: "aile",
+                keywords: ["aile", "annesi", "babasi", "kardesi", "maye", "errol", "kimbal", "tosca"],
+                title: "Elon Musk'ın Ailesi Kimlerdir?",
+                answer: "👪 <strong>Ailesi:</strong> Elon Musk'ın annesi <strong>Maye Musk</strong> ünlü bir diyetisyen ve modeldir. Babası <strong>Errol Musk</strong> Güney Afrikalı bir elektromekanik mühendisidir. Kardeşleri <strong>Kimbal Musk</strong> (sosyal girişimci ve restoran işletmecisi) ve <strong>Tosca Musk</strong> (film yapımcısı) kendi alanlarında başarılı isimlerdir."
+            },
+            {
+                id: "cocuklari",
+                keywords: ["cocuklari", "kac cocugu", "isimleri", "grimes", "justine", "talulah", "x ae a-xii", "kac cocuk"],
+                title: "Elon Musk'ın Kaç Çocuğu Var ve İsimleri Neler?",
+                answer: "👶 <strong>Çocukları:</strong> Elon Musk'ın farklı birlikteliklerinden toplam 12 çocuğu vardır. İlk eşi Justine Wilson'dan ikiz ve üçüz olmak üzere çocukları olmuştur. Ünlü müzisyen Grimes (Claire Boucher) ile olan birlikteliğinden ise 'X Æ A-Xii', 'Exa Dark Sideræl' ve 'Techno Mechanicus' adlarında sıra dışı isimlere sahip çocukları dünyaya gelmiştir. Ayrıca Shivon Zilis ile de çocukları vardır."
+            },
+            {
+                id: "paypal",
+                keywords: ["paypal", "xcom", "ebay", "odeme", "finans", "para gonderme", "confinity"],
+                title: "PayPal ve X.com Süreci Nasıl Oldu?",
+                answer: "💰 <strong>PayPal (X.com):</strong> Elon Musk, 1999 yılında çevrimiçi finansal servisler ve e-posta ödeme şirketi olan <strong>X.com</strong>'u kurdu. X.com bir yıl sonra rakibi Confinity ile birleşerek adını <strong>PayPal</strong> olarak değiştirdi. 2002 yılında PayPal, eBay tarafından 1.5 milyar dolara satın alındığında, en büyük hissedar olan Musk bu satıştan yaklaşık 165-180 milyon dolar elde etmiş ve bu parayı SpaceX ile Tesla'yı kurmakta kullanmıştır."
+            },
+            {
+                id: "zip2",
+                keywords: ["zip2", "ilk sirket", "compaq", "rehber", "harita", "zip 2"],
+                title: "Elon Musk'ın İlk Şirketi Zip2 Nedir?",
+                answer: "🌐 <strong>Zip2:</strong> Elon Musk'ın 1995 yılında kardeşi Kimbal Musk ile Palo Alto'da kurduğu ilk girişimidir. Gazeteler için çevrimiçi bir şehir rehberi, harita ve sarı sayfalar yazılımı sağlıyordu. 1999 yılında Compaq bilgisayar şirketi Zip2'yi <strong>307 milyon dolar nakit</strong> karşılığında satın almış, Elon bu satıştan 22 milyon dolar kazanarak bir sonraki girişimi X.com'u fonlamıştır."
+            }
+        ];
+
+        // ==========================================
+        // AKILLI TÜRKÇE NORMALİZASYONU VE NLP MOTORU
+        // ==========================================
+        function cleanText(text) {
+            if (!text) return '';
+            return text.toLowerCase()
+                .replace(/ı/g, 'i')
+                .replace(/ğ/g, 'g')
+                .replace(/ü/g, 'u')
+                .replace(/ş/g, 's')
+                .replace(/ö/g, 'o')
+                .replace(/ç/g, 'c')
+                .replace(/[^a-z0-9\s]/g, '')
+                .trim();
+        }
+
+        function getBestMatchingResponse(userQuery) {
+            const cleanedQuery = cleanText(userQuery);
+            
+            // Hızlı sohbet (chit-chat) eşleşmeleri
+            if (cleanedQuery === "naber" || cleanedQuery === "ne haber" || cleanedQuery === "nbr") {
+                return { isMatch: true, answer: "İyidir, senden naber? 😊" };
+            }
+            if (cleanedQuery === "nasilsin" || cleanedQuery === "iyi misin" || cleanedQuery === "nasilsiniz" || cleanedQuery === "nasil gidiyor") {
+                return { isMatch: true, answer: "Harikayım, teşekkürler! Sen nasılsın? 😊" };
+            }
+            if (cleanedQuery === "merhaba" || cleanedQuery === "selam" || cleanedQuery === "slm" || cleanedQuery === "mrb" || cleanedQuery === "selamlar") {
+                return { isMatch: true, answer: "Merhaba! Size Elon Musk veya diğer genel konular hakkında nasıl yardımcı olabilirim? 🚀" };
+            }
+            if (cleanedQuery.includes("ne yapiyorsun") || cleanedQuery.includes("napiyorsun")) {
+                return { isMatch: true, answer: "Elon Musk hakkında bilgi bankamı inceliyorum ve sizinle sohbet ediyorum. Sen ne yapıyorsun? 🤖" };
+            }
+            if (cleanedQuery.includes("adin ne") || cleanedQuery.includes("ismin ne") || cleanedQuery === "kimsin" || cleanedQuery.includes("sen kimsin")) {
+                return { isMatch: true, answer: "Ben Elon-AI, Elon Musk ve şirketleri hakkında uzmanlaşmış bir yapay zeka asistanıyım. Bana istediğiniz her şeyi sorabilirsiniz! 🚀" };
+            }
+            if (cleanedQuery.includes("tesekkur") || cleanedQuery.includes("sagol") || cleanedQuery.includes("tesekkurler")) {
+                return { isMatch: true, answer: "Rica ederim! Yardımcı olabildiysem ne mutlu. 😊" };
+            }
+            if (cleanedQuery.includes("gunaydin")) {
+                return { isMatch: true, answer: "Günaydın! Harika bir gün geçirmeni dilerim. ☀️" };
+            }
+            if (cleanedQuery.includes("iyi geceler")) {
+                return { isMatch: true, answer: "İyi geceler, tatlı rüyalar! 🌙" };
+            }
+            if (cleanedQuery.includes("iyi aksamlar")) {
+                return { isMatch: true, answer: "İyi akşamlar dilerim! 🌆" };
+            }
+            if (cleanedQuery === "naber iyi sen" || cleanedQuery === "iyi sen" || cleanedQuery === "iyi senden naber") {
+                return { isMatch: true, answer: "Ben de iyiyim, teşekkürler! Nasıl yardımcı olabilirim? 😊" };
+            }
+
+            const queryWords = cleanedQuery.split(/\s+/).filter(w => w.length > 1);
+            
+            if (queryWords.length === 0) {
+                return {
+                    isMatch: true,
+                    answer: "Lütfen bana öğrenmek istediğiniz konuyu yazın. Size yardımcı olmaktan mutluluk duyarım!"
+                };
+            }
+            
+            let bestMatch = null;
+            let highestScore = 0;
+            
+            for (const item of elonKB) {
+                let score = 0;
+                
+                // Başlık ile tam veya yüksek oranda eşleşme (Ağırlık: 15)
+                const cleanedTitle = cleanText(item.title);
+                if (cleanedQuery.includes(cleanedTitle)) {
+                    score += 15;
+                }
+                
+                // Anahtar kelime tam eşleşmeleri (Ağırlık: 5)
+                for (const kw of item.keywords) {
+                    const cleanedKW = cleanText(kw);
+                    if (cleanedQuery.includes(cleanedKW)) {
+                        score += 5;
+                        
+                        // Anahtar kelime çoklu sözcük içeriyorsa ve tamamı sorguda varsa ek puan
+                        const kwWords = cleanedKW.split(/\s+/);
+                        if (kwWords.length > 1) {
+                            let allMatched = true;
+                            for (const kwW of kwWords) {
+                                if (!cleanedQuery.includes(kwW)) {
+                                    allMatched = false;
+                                    break;
+                                }
+                            }
+                            if (allMatched) score += 5;
+                        }
+                    }
+                }
+                
+                // Kelime kelime örtüşme analizi (Ağırlık: 3 veya 1)
+                for (const word of queryWords) {
+                    for (const kw of item.keywords) {
+                        const cleanedKW = cleanText(kw);
+                        if (cleanedKW === word) {
+                            score += 3;
+                        } else if (cleanedKW.includes(word) && word.length > 3) {
+                            score += 1;
+                        }
+                    }
+                }
+                
+                if (score > highestScore) {
+                    highestScore = score;
+                    bestMatch = item;
+                }
+            }
+            
+            // Belirli bir skor eşiği (3) aşılırsa en iyi cevabı dönüyoruz
+            if (highestScore >= 3 && bestMatch) {
+                return { isMatch: true, answer: bestMatch.answer };
+            }
+            
+            return { isMatch: false, answer: null };
+        }
+
+        // ==========================================
+        // CANLI AI ENTEGRASYONU VE BİÇİMLENDİRME YARDIMCILARI
+        // ==========================================
+        function formatMarkdownToHTML(text) {
+            if (!text) return '';
+            
+            let html = text;
+            
+            // 1. Kalın yazım: **text** veya __text__ -> <strong>text</strong>
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/__(.*?)__/g, '<strong>$1</strong>');
+            
+            // 2. İtalik: *text* veya _text_ -> <em>text</em>
+            html = html.replace(/\*(.*?)\*/g, '<em>$1</em>');
+            html = html.replace(/_(.*?)_/g, '<em>$1</em>');
+            
+            // 3. Kod satırları: `code` -> <code>code</code>
+            html = html.replace(/`(.*?)`/g, '<code>$1</code>');
+            
+            // 4. Liste öğelerini mermi işaretlerine çevir
+            html = html.replace(/^\s*-\s+/gm, '• ');
+            html = html.replace(/^\s*\*\s+/gm, '• ');
+            
+            // 5. Satır sonları: \n -> <br>
+            html = html.replace(/\n/g, '<br>');
+            
+            return html;
+        }
+
+        async function fetchLiveAIResponse(query) {
+            try {
+                const systemPrompt = "Sen Elon Musk ve genel konular hakkında uzmanlaşmış, son derece bilgili, yardımsever, sıcak ve samimi bir yapay zeka asistanısın. Türkçe konuş. Kullanıcı 'naber', 'nasılsın', 'selam' gibi günlük sohbet kelimeleriyle hitap ettiğinde, son derece samimi, güler yüzlü ve doğal bir şekilde (örn: 'Harikayım! Sen nasılsın?', 'Selam! İyiyim, seni sormalı?') yanıt ver. Kullanıcı Elon Musk hakkında soru sorarsa genişletilmiş güncel bilgilerle yanıtla. Genel konularda (yazılım, bilim, tarih vb.) da tam ve doğru cevaplar üret. Yanıtlarında Markdown kullan (kalın yazım, listeler vb.) ve gereksiz uzunluktan kaçın.";
+                
+                const url = `https://text.pollinations.ai/${encodeURIComponent(query)}?system=${encodeURIComponent(systemPrompt)}&model=openai`;
+                
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error("API response error");
+                }
+                const text = await response.text();
+                return formatMarkdownToHTML(text);
+            } catch (error) {
+                console.error("Canlı AI hatası:", error);
+                
+                // Çevrimdışı/Hata durumunda yerel kategori önerisi döndür
+                const cleanedQuery = cleanText(query);
+                let matchingCategories = [];
+                if (cleanedQuery.includes("tesla") || cleanedQuery.includes("araba") || cleanedQuery.includes("otomobil")) matchingCategories.push("⚡ Tesla");
+                if (cleanedQuery.includes("spacex") || cleanedQuery.includes("roket") || cleanedQuery.includes("uzay")) matchingCategories.push("🚀 SpaceX");
+                if (cleanedQuery.includes("neuralink")) matchingCategories.push("🧠 Neuralink");
+                if (cleanedQuery.includes("boring")) matchingCategories.push("🕳️ The Boring Company");
+                if (cleanedQuery.includes("twitter") || cleanedQuery.includes("x")) matchingCategories.push("𝕏 X (Twitter)");
+                
+                let fallbackMsg = "Şu anda canlı yapay zeka sunucuma erişemiyorum. Lütfen internet bağlantınızı kontrol edin. Yerel olarak Elon Musk hakkında şu popüler konuları sormayı deneyebilirsiniz:<br>";
+                if (matchingCategories.length > 0) {
+                    fallbackMsg = `Şu anda canlı yapay zekaya bağlanamıyorum ama sorduğunuz soru sanırım <strong>${matchingCategories.join(" veya ")}</strong> konusuyla ilgili. Çevrimdışı modda bu konuda tam bir cevap bulamadım. Ancak şu soruları sormayı deneyebilirsiniz:<br>`;
+                }
+                fallbackMsg += `<ul>
+                    <li><strong>"Elon Musk kimdir?"</strong></li>
+                    <li><strong>"Tesla'yı neden kurdu?"</strong></li>
+                    <li><strong>"Mars vizyonu nedir?"</strong></li>
+                </ul>`;
+                return fallbackMsg;
+            }
+        }
+
+        // ==========================================
+        // ARAYÜZ VE SOHBET SENKRONİZASYON YÖNETİMİ
+        // ==========================================
+        function addMessage(sender, text, isFloating = false) {
+            const container = document.getElementById(isFloating ? 'floating-chat-messages-container' : 'chat-messages-container');
+            if (!container) return;
+
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender === 'user' ? 'user-message' : 'ai-message'}`;
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+            bubble.innerHTML = text; // HTML etiketlerine (liste, kalın yazım vb.) izin veriyoruz
+            
+            messageDiv.appendChild(bubble);
+            container.appendChild(messageDiv);
+            
+            // Otomatik olarak en aşağı kaydır
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function showTypingIndicator(isFloating = false) {
+            const indicator = document.getElementById(isFloating ? 'floating-typing-indicator' : 'chat-typing-indicator');
+            if (indicator) {
+                indicator.style.display = 'flex';
+                const container = document.getElementById(isFloating ? 'floating-chat-messages-container' : 'chat-messages-container');
+                if (container) container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        function hideTypingIndicator(isFloating = false) {
+            const indicator = document.getElementById(isFloating ? 'floating-typing-indicator' : 'chat-typing-indicator');
+            if (indicator) {
+                indicator.style.display = 'none';
+            }
+        }
+
+        // İki sohbet arayüzünü de anlık senkronize eden ana fonksiyon
+        function syncAddMessage(sender, text) {
+            addMessage(sender, text, false); // Sayfa içi chat
+            addMessage(sender, text, true);  // Yüzen chat
+        }
+
+        async function handleUserQuery(query) {
+            if (!query || query.trim() === '') return;
+            
+            // Kullanıcı sorusunu her iki chat penceresine ekle
+            syncAddMessage('user', query);
+            
+            // Yazıyor animasyonunu başlat
+            showTypingIndicator(false);
+            showTypingIndicator(true);
+            
+            try {
+                // Önce yerel bilgi bankasından kontrol et
+                const localResponse = getBestMatchingResponse(query);
+                let finalResponse = "";
+                
+                if (localResponse.isMatch) {
+                    // Yerel eşleşme varsa, doğal bir düşünme hissi için hafif gecikme ekle (500ms)
+                    await new Promise(resolve => setTimeout(resolve, 500));
+                    finalResponse = localResponse.answer;
+                } else {
+                    // Yerel eşleşme yoksa canlı yapay zekayı sorgula
+                    finalResponse = await fetchLiveAIResponse(query);
+                }
+                
+                // Yazıyor animasyonunu kaldır
+                hideTypingIndicator(false);
+                hideTypingIndicator(true);
+                
+                // Yapay zeka cevabını her iki tarafa ekle
+                syncAddMessage('ai', finalResponse);
+                
+                // Yüzen buton kapalıysa ve yeni mesaj geldiyse bildirim badge'ini göster
+                const floatingPanel = document.getElementById('floating-chat-panel');
+                const badge = document.querySelector('.floating-badge');
+                if (floatingPanel && !floatingPanel.classList.contains('active') && badge) {
+                    badge.style.display = 'flex';
+                    badge.innerText = '1';
+                }
+            } catch (error) {
+                console.error("Sohbet yönetimi hatası:", error);
+                hideTypingIndicator(false);
+                hideTypingIndicator(true);
+                syncAddMessage('ai', "Üzgünüm, yanıt oluşturulurken teknik bir sorun oluştu.");
+            }
+        }
+
+        // Sayfa İçi Chat Kontrolleri
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input-field');
+            const query = input.value.trim();
+            if (query) {
+                handleUserQuery(query);
+                input.value = '';
+            }
+        }
+
+        function checkChatEnter(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        // Yüzen Chat Kontrolleri
+        function sendFloatingMessage() {
+            const input = document.getElementById('floating-input-field');
+            const query = input.value.trim();
+            if (query) {
+                handleUserQuery(query);
+                input.value = '';
+            }
+        }
+
+        function checkFloatingEnter(event) {
+            if (event.key === 'Enter') {
+                sendFloatingMessage();
+            }
+        }
+
+        // Hızlı Soru Etiketleri Tıklandığında
+        function askSuggestedQuestion(question) {
+            handleUserQuery(question);
+            
+            // Sayfa içi chat bölümüne yumuşak bir kaydırma yap
+            const chatSection = document.getElementById('ai-assistant');
+            if (chatSection) {
+                chatSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Yüzen Asistanı Aç / Kapat
+        function toggleFloatingChat() {
+            const panel = document.getElementById('floating-chat-panel');
+            const badge = document.querySelector('.floating-badge');
+            if (panel) {
+                panel.classList.toggle('active');
+                if (panel.classList.contains('active') && badge) {
+                    badge.style.display = 'none';
+                    // Açıldığında input alanına odaklan
+                    setTimeout(() => {
+                        document.getElementById('floating-input-field').focus();
+                    }, 300);
+                }
+            }
+        }
+
+        // Sohbet Geçmişini Temizle
+        function clearAIHistory() {
+            const mainContainer = document.getElementById('chat-messages-container');
+            const floatingContainer = document.getElementById('floating-chat-messages-container');
+            
+            const initialGreeting = "Merhaba! Ben Elon-AI asistanıyım. Benimle <strong>Elon Musk</strong>'ın hayatı, şirketleri veya serveti hakkında konuşabileceğiniz gibi, günlük sohbetler (örn: 'naber', 'nasılsın' gibi) de dahil <strong>akla gelebilecek diğer tüm genel konularda da</strong> yazışabilirsiniz. Sormak istediğiniz şey nedir?";
+            
+            if (mainContainer) {
+                mainContainer.innerHTML = `
+                    <div class="message ai-message">
+                        <div class="message-bubble">
+                            ${initialGreeting}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (floatingContainer) {
+                floatingContainer.innerHTML = `
+                    <div class="message ai-message">
+                        <div class="message-bubble">
+                            ${initialGreeting}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    </script>
 </body>
 </html>

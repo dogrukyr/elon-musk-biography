@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380">
+  <rect width="600" height="380" fill="#0c0d12"/>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="380" fill="url(#grid)"/>
+  <rect x="0" y="0" width="600" height="40" fill="#121620" opacity="0.8"/>
+  <circle cx="15" cy="20" r="5" fill="#ff5f56"/>
+  <circle cx="30" cy="20" r="5" fill="#ffbd2e"/>
+  <circle cx="45" cy="20" r="5" fill="#27c93f"/>
+  <text x="300" y="25" font-family="'Space Grotesk', sans-serif" font-size="12" fill="#888a93" text-anchor="middle">Starlink Connection Utility v4.2</text>
+  <text x="40" y="80" font-family="'Space Grotesk', sans-serif" font-weight="bold" font-size="18" fill="#ffffff">STATUS: ONLINE</text>
+  <circle cx="210" cy="74" r="6" fill="#00e676"/>
+  <circle cx="210" cy="74" r="10" fill="none" stroke="#00e676" stroke-width="2" opacity="0.5"/>
+  <circle cx="300" cy="210" r="80" fill="none" stroke="#1f2330" stroke-width="12"/>
+  <path d="M243 266 A 80 80 0 1 1 357 266" fill="none" stroke="#00d2c4" stroke-width="12" stroke-linecap="round" stroke-dasharray="350 150"/>
+  <text x="300" y="200" font-family="'Space Grotesk', sans-serif" font-weight="bold" font-size="36" fill="#ffffff" text-anchor="middle">235.4</text>
+  <text x="300" y="225" font-family="'Inter', sans-serif" font-size="14" fill="#888a93" text-anchor="middle">Mbps Download</text>
+  <text x="300" y="250" font-family="'Inter', sans-serif" font-size="12" fill="#00d2c4" text-anchor="middle">LATENCY: 28 ms</text>
+  <rect x="40" y="290" width="160" height="60" rx="8" fill="#161b26" stroke="#222b3c" stroke-width="1"/>
+  <text x="55" y="315" font-family="'Inter', sans-serif" font-size="11" fill="#888a93">CONNECTED DEVICES</text>
+  <text x="55" y="338" font-family="'Space Grotesk', sans-serif" font-weight="bold" font-size="16" fill="#ffffff">12 Active</text>
+  <rect x="400" y="290" width="160" height="60" rx="8" fill="#161b26" stroke="#222b3c" stroke-width="1"/>
+  <text x="415" y="315" font-family="'Inter', sans-serif" font-size="11" fill="#888a93">SATELLITES IN VIEW</text>
+  <text x="415" y="338" font-family="'Space Grotesk', sans-serif" font-weight="bold" font-size="16" fill="#ffffff">18 Active</text>
+</svg>
